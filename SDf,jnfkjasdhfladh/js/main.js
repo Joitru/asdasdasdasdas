@@ -1,27 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Инициализация прелоадера
-    initPreloader();
-    
-    // Инициализация навигации
-    initNavigation();
-    
-    // Инициализация плавной прокрутки
-    initSmoothScrolling();
-    
-    // Инициализация фильтрации портфолио
-    initPortfolioFilter();
-    
-    // Инициализация анимации чисел
-    initNumberAnimation();
-    
-    // Инициализация валидации формы
-    initFormValidation();
-    
-    // Инициализация появления элементов при скролле
-    initScrollAnimations();
-});
 
-// Прелоадер
 function initPreloader() {
     const preloader = document.querySelector('.preloader');
     
@@ -37,15 +14,13 @@ function initPreloader() {
     }
 }
 
-// Навигация
 function initNavigation() {
     const header = document.querySelector('.header');
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navMenu = document.querySelector('.nav-menu');
     
     if (!header || !mobileMenuBtn || !navMenu) return;
-    
-    // Фиксация хедера при скролле
+
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             header.classList.add('scrolled');
@@ -53,13 +28,11 @@ function initNavigation() {
             header.classList.remove('scrolled');
         }
     });
-    
-    // Мобильное меню
+
     mobileMenuBtn.addEventListener('click', () => {
         mobileMenuBtn.classList.toggle('active');
         navMenu.classList.toggle('active');
-        
-        // Блокировка скролла при открытом меню
+
         if (navMenu.classList.contains('active')) {
             document.body.style.overflow = 'hidden';
         } else {
@@ -67,7 +40,7 @@ function initNavigation() {
         }
     });
     
-    // Закрытие меню при клике на ссылку
+
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -78,7 +51,7 @@ function initNavigation() {
     });
 }
 
-// Плавная прокрутка
+
 function initSmoothScrolling() {
     const scrollLinks = document.querySelectorAll('[data-scroll-to], .nav-link');
     
@@ -103,7 +76,7 @@ function initSmoothScrolling() {
     });
 }
 
-// Фильтрация портфолио
+
 function initPortfolioFilter() {
     const filterBtns = document.querySelectorAll('.filter-btn');
     const portfolioItems = document.querySelectorAll('.portfolio-item');
@@ -112,15 +85,14 @@ function initPortfolioFilter() {
     
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            // Удаляем активный класс у всех кнопок
+
             filterBtns.forEach(b => b.classList.remove('active'));
             
-            // Добавляем активный класс текущей кнопке
+
             this.classList.add('active');
             
             const filterValue = this.getAttribute('data-filter');
-            
-            // Фильтруем элементы
+
             portfolioItems.forEach(item => {
                 const category = item.getAttribute('data-category');
                 
@@ -142,7 +114,6 @@ function initPortfolioFilter() {
     });
 }
 
-// Анимация чисел
 function initNumberAnimation() {
     const statNumbers = document.querySelectorAll('.stat-number');
     
@@ -183,7 +154,6 @@ function animateNumber(element) {
     }, frameDuration);
 }
 
-// Валидация формы
 function initFormValidation() {
     const contactForm = document.getElementById('contactForm');
     
@@ -194,7 +164,7 @@ function initFormValidation() {
         
         let isValid = true;
         
-        // Валидация имени
+
         const nameInput = document.getElementById('name');
         const nameError = nameInput.nextElementSibling;
         
@@ -206,7 +176,7 @@ function initFormValidation() {
             nameInput.parentElement.classList.remove('error');
         }
         
-        // Валидация email
+
         const emailInput = document.getElementById('email');
         const emailError = emailInput.nextElementSibling;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -222,8 +192,7 @@ function initFormValidation() {
         } else {
             emailInput.parentElement.classList.remove('error');
         }
-        
-        // Валидация сообщения
+
         const messageInput = document.getElementById('message');
         const messageError = messageInput.nextElementSibling;
         
@@ -236,14 +205,13 @@ function initFormValidation() {
         }
         
         if (isValid) {
-            // Здесь можно добавить отправку формы
+
             alert('Сообщение успешно отправлено!');
             contactForm.reset();
         }
     });
 }
 
-// Анимация появления при скролле
 function initScrollAnimations() {
     const fadeElements = document.querySelectorAll('.fade-in');
     
@@ -262,7 +230,6 @@ function initScrollAnimations() {
     });
 }
 
-// Добавляем классы для анимации при скролле
 document.querySelectorAll('.service-card, .portfolio-item, .about-text, .contact-info').forEach(element => {
     element.classList.add('fade-in');
 });
